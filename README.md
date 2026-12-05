@@ -58,13 +58,13 @@ UPnP 关闭的固件会在界面显示「无路由器」。
 
 ## 构建
 
-需要 MinGW-w64（x64）：
+用 Visual Studio 的「使用 C++ 的桌面开发」工作负载（含 Windows SDK），然后运行：
 
 ```bat
-build_mingw.bat
+build.bat
 ```
 
-产物：`bin\Release\x64\RouterTotalSpeed.dll`（静态链接，无运行库依赖）。
+产物：`bin\Release\x64\RouterTotalSpeed.dll`。
 
 ## 目录
 

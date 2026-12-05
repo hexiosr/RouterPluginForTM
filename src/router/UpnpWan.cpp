@@ -159,7 +159,9 @@ bool UpnpWan::Discover() {
     sockaddr_in dest{};
     dest.sin_family = AF_INET;
     dest.sin_port = htons(1900);
-    dest.sin_addr.s_addr = inet_addr("239.255.255.250");
+    // inet_pton 代替已弃用的 inet_addr：后者用 INADDR_NONE 表示失败，
+    // 与广播地址 255.255.255.255 撞车，MSVC 会报 C4996
+    inet_pton(AF_INET, "239.255.255.250", &dest.sin_addr);
 
     const char* msg =
         "M-SEARCH * HTTP/1.1\r\n"
