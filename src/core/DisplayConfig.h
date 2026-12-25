@@ -7,6 +7,7 @@ struct DisplayConfig {
     int unitMode = 0;        // 0 = MB/s，1 = Mbps
     int decimals = 2;        // 0..2
     int sampleMs = 1000;     // 采样间隔，200..5000 ms
+    int themeMode = 0;       // 0 = 跟随系统，1 = 浅色，2 = 深色
 };
 
 class ConfigManager {

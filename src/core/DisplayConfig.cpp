@@ -37,6 +37,8 @@ void ConfigManager::Load() {
     if (cfg.decimals < 0 || cfg.decimals > 2) cfg.decimals = 2;
     cfg.sampleMs = (int)GetPrivateProfileIntW(L"Display", L"SampleMs", 1000, file.c_str());
     if (cfg.sampleMs < 200 || cfg.sampleMs > 5000) cfg.sampleMs = 1000;
+    cfg.themeMode = (int)GetPrivateProfileIntW(L"Display", L"ThemeMode", 0, file.c_str());
+    if (cfg.themeMode < 0 || cfg.themeMode > 2) cfg.themeMode = 0;
 
     // 旧版本遗留的键：宽度预留（自绘时代）和显示今日流量开关
     WritePrivateProfileStringW(L"Display", L"WidthReserve", nullptr, file.c_str());
@@ -52,6 +54,7 @@ void ConfigManager::Save(const DisplayConfig& cfg) {
     WritePrivateProfileStringW(L"Display", L"UnitMode", std::to_wstring(cfg.unitMode).c_str(), file.c_str());
     WritePrivateProfileStringW(L"Display", L"Decimals", std::to_wstring(cfg.decimals).c_str(), file.c_str());
     WritePrivateProfileStringW(L"Display", L"SampleMs", std::to_wstring(cfg.sampleMs).c_str(), file.c_str());
+    WritePrivateProfileStringW(L"Display", L"ThemeMode", std::to_wstring(cfg.themeMode).c_str(), file.c_str());
 
     std::lock_guard<std::mutex> lock(m_mutex);
     m_cfg = cfg;

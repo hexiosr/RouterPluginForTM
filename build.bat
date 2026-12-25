@@ -107,7 +107,7 @@ echo == [3/3] Link + check exports ==
 link /nologo /DLL /OUT:RouterTotalSpeed.dll /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /INCREMENTAL:NO ^
     RouterTotalSpeedPlugin.obj DisplayConfig.obj TrafficStats.obj PluginIcon.obj pch.obj ^
     Util.obj Http.obj UpnpWan.obj OptionsDlg.obj RouterTotalSpeed.res ^
-    winhttp.lib user32.lib gdi32.lib shell32.lib ws2_32.lib iphlpapi.lib advapi32.lib ole32.lib
+    winhttp.lib user32.lib gdi32.lib gdiplus.lib shell32.lib ws2_32.lib iphlpapi.lib advapi32.lib ole32.lib
 if errorlevel 1 exit /b 1
 
 dumpbin /exports RouterTotalSpeed.dll | findstr /C:"TMPluginGetInstance"

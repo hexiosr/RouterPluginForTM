@@ -240,7 +240,7 @@ const wchar_t* CRouterTotalSpeedPlugin::GetInfo(PluginInfoIndex index) {
     case TMI_AUTHOR:      return L"ziphooo";
     case TMI_COPYRIGHT:   return L"2026";
     case TMI_URL:         return L"";
-    case TMI_VERSION:     return L"0.1.0";
+    case TMI_VERSION:     return L"0.2.0";
     default:              return L"";
     }
 }
